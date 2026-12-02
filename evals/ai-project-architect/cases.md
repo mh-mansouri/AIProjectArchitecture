@@ -1,7 +1,8 @@
 # Eval cases — ai-project-architect
 
-Run each prompt in a fresh session with only this skill installed. Record results in
-`results.md` (date, agent, model, pass/fail, note). Target for v0.1: ≥ 10 of 12 pass (T-004 adds the rest).
+Run each prompt in a fresh session with only this skill installed (`scripts/run_evals.py`,
+T-012, does this headless in clean temp folders). Record results in `results.md` (date,
+agent, model, pass/fail, note). Target for v0.1: ≥ 10 of 12 pass (T-004 adds the rest).
 
 ## Should trigger
 

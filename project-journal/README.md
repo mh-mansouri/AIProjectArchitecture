@@ -79,10 +79,12 @@ flowchart TD
 
 - ✅ M0 done: scaffold pushed to GitHub (private); checks pass.
 - ✅ Owner agreed with the research doc and the agency ladder.
+- ⏰ Skill tests scheduled for Thu 2026-12-03 09:07 (timed run in the open session; reminder as backup).
 - ⏰ First reference review: Mon 2026-12-14.
 
 ## 9. Next Steps / Open Questions
 
-- [ ] T-004 Write eval cases (12)
-- [ ] T-005 Run evals in Claude Code
+- [ ] T-004 Write eval cases (12) — 2026-12-03
+- [ ] T-012 Test runner `scripts/run_evals.py` — 2026-12-03
+- [ ] T-005 Run evals, record results — 2026-12-03
 - Open: package as a Claude Code plugin too, or only "copy the folder"? Decide at M4 after checking current plugin docs.
