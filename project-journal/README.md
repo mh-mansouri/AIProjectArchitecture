@@ -10,7 +10,7 @@ Open this file first in any new session. Sections 8 and 9 tell you where things 
 | Type | Open-source Agent Skills + method docs |
 | Repo | `AIProjectArchitecture` on GitHub (private now, public at M4) |
 | License | MIT |
-| Short-term goal | v0.1.0 of `ai-project-architect`, tested on a real project (by 2027-01-20) |
+| Short-term goal | v0.1.0 of `ai-project-architect`, tested on a real project (by Sun 2026-12-06; owner moved it up on 2026-12-02) |
 | Long-term goal | A small, community-maintained set of skills for building projects with AI across agents |
 | Product path | Stays open-source |
 | Dev style | Hybrid: milestone plan, iterate inside each milestone |
@@ -26,7 +26,7 @@ part, mix classic design with an AI layer, and keep work resumable across sessio
 
 ```mermaid
 flowchart LR
-  M0[M0 Scaffold<br/>2 Dec] --> M1[M1 Method agreed<br/>+ evals written<br/>9 Dec] --> M2[M2 Skill v0.1-rc<br/>evals pass<br/>23 Dec] --> M3[M3 Dogfood<br/>real project + 2nd agent<br/>13 Jan] --> M4[M4 Public v0.1.0<br/>20 Jan] --> M5[M5 More skills<br/>from real gaps<br/>Feb–Mar]
+  M0[M0 Scaffold<br/>Wed 2 Dec] --> M1[M1 Method agreed<br/>+ evals written<br/>Thu 3 Dec] --> M2[M2 Skill v0.1-rc<br/>evals pass<br/>Thu 3 Dec] --> M3[M3 Dogfood<br/>real project + Copilot CLI<br/>Fri 4 Dec] --> M4[M4 Public v0.1.0<br/>Sat 5 – Sun 6 Dec] --> M5[M5 More skills<br/>from real gaps<br/>backlog]
 ```
 
 - [x] **M0 Scaffold** — rules, hooks, journal, skill draft, CI, templates, reference review (T-001, T-002, T-011)
@@ -79,12 +79,18 @@ flowchart TD
 
 - ✅ M0 done: scaffold pushed to GitHub (private); checks pass.
 - ✅ Owner agreed with the research doc and the agency ladder.
-- ⏰ Skill tests scheduled for Thu 2026-12-03 09:07 (timed run in the open session; reminder as backup).
+- ⏰ Wrap-up by Sun 2026-12-06: timed runs in the open session, one reminder row per day as backup.
 - ⏰ First reference review: Mon 2026-12-14.
 
 ## 9. Next Steps / Open Questions
 
-- [ ] T-004 Write eval cases (12) — 2026-12-03
-- [ ] T-012 Test runner `scripts/run_evals.py` — 2026-12-03
-- [ ] T-005 Run evals, record results — 2026-12-03
+| When | Tasks |
+|---|---|
+| Thu 3 Dec 09:07 | T-004 cases, T-012 runner, T-005 run tests |
+| Thu 3 Dec 14:13 | T-006 fix wording, re-run failures |
+| Fri 4 Dec 09:13 | T-007 dogfood on a real project idea |
+| Fri 4 Dec 14:17 | T-008 test in Copilot CLI |
+| Sat 5 Dec 10:07 | T-013 history privacy scan, T-009 public prep → owner's OK |
+| Sun 6 Dec 10:13 | T-010 go public + release v0.1.0 (only with OK) |
+| Sun 6 Dec 16:47 | T-014 wrap-up report + M5 backlog |
 - Open: package as a Claude Code plugin too, or only "copy the folder"? Decide at M4 after checking current plugin docs.
