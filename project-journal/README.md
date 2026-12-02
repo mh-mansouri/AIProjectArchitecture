@@ -15,7 +15,7 @@ Open this file first in any new session. Sections 8 and 9 tell you where things 
 | Product path | Stays open-source |
 | Dev style | Hybrid: milestone plan, iterate inside each milestone |
 | Review cadence | Weekly tasks review; rules and [sources](../docs/sources.md) every 2nd Monday ([reminders](reminders.md)) |
-| Standing OKs | Local commits after each task (2026-12-02). Every push still needs a typed OK |
+| Standing OKs | Local commits after each task (2026-12-02); push to this repo whenever needed, never force-push (2026-12-03). Releases, going public, issue comments still need a typed OK |
 
 ## 2. Overview
 

@@ -35,7 +35,7 @@ python scripts/check_private.py
 
 ## Hard rules (full list in rules/rules.md)
 
-- Anything that leaves this PC (push, publish, post, release, delete on GitHub) needs the owner's typed OK naming it.
+- Anything that leaves this PC (publish, post, release, delete on GitHub) needs the owner's typed OK naming it. Pushing to this repo is pre-approved; force-push never.
 - Commit is not push; push is not released.
 - Never commit secrets or personal data.
 - Read any third-party skill or script fully before running it.
