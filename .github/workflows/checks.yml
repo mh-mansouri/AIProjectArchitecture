@@ -1,0 +1,24 @@
+name: checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Skills follow the Agent Skills spec
+        run: python scripts/validate_skills.py
+      - name: Rules file is well-formed
+        run: python scripts/rules_build.py --check
+      - name: No personal data
+        run: python scripts/check_private.py

@@ -1,0 +1,27 @@
+# Sources
+
+Every outside source the skills and docs rely on. Reviewed **every two weeks**
+(`.github/workflows/reference-review.yml` opens an issue; `project-journal/reminders.md`
+brings it up at session start). Link liveness is checked weekly by `links.yml`.
+
+**Review steps, per row:** still online? still current (no newer edition or post that
+replaces it)? still reputable (cited or adopted elsewhere)? Then set "checked" to today.
+If something changed: update the files in "used in", add a CHANGELOG line, and note it in
+the "change" column.
+
+| # | Source | Backs | Used in | Checked | Change |
+|---|---|---|---|---|---|
+| 1 | [Anthropic — Building effective agents (Dec 2024)](https://www.anthropic.com/engineering/building-effective-agents) | Simplest solution first; workflows vs agents | agency-ladder, research doc | 2026-12-02 | |
+| 2 | [Anthropic — Multi-agent research system (Jun 2025)](https://www.anthropic.com/engineering/multi-agent-research-system) | ~4× / ~15× token use; coding and shared context are a poor fit | agency-ladder, token-rules, research doc | 2026-12-02 | |
+| 3 | [Anthropic — Equipping agents with Agent Skills (Oct 2025)](https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills) | Progressive disclosure | research doc | 2026-12-02 | |
+| 4 | [Agent Skills specification](https://agentskills.io/specification) | SKILL.md format, limits, ~100-token metadata | validate_skills.py, agency-ladder, token-rules | 2026-12-02 | |
+| 5 | [Cognition — Don't build multi-agents (Jun 2025)](https://cognition.ai/blog/dont-build-multi-agents) | Share context; hidden conflicting decisions | agency-ladder, research doc | 2026-12-02 | |
+| 6 | [Cognition — Multi-agents: what's actually working (Apr 2026)](https://cognition.com/blog/multi-agents-working) | Single writer, extra agents add intelligence | agency-ladder, research doc | 2026-12-02 | |
+| 7 | [Claude Code docs — Skills](https://code.claude.com/docs/en/skills) | `/skill-name`, `disable-model-invocation`, project skill folder | research doc, README | 2026-12-02 | |
+| 8 | [Claude Code docs — Subagents](https://code.claude.com/docs/en/sub-agents) | Own context, summary returns, when to use | agency-ladder, research doc | 2026-12-02 | |
+| 9 | [Bug & Fix — video, 30 Nov 2026](https://youtu.be/qu-0CBPXbsQ) | The claims we evaluated | research doc | 2026-12-02 | |
+| 10 | [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/) | Changelog format | CHANGELOG | 2026-12-02 | |
+| 11 | [Semantic Versioning](https://semver.org/) | Version bumps | CONTRIBUTING, CHANGELOG | 2026-12-02 | |
+| 12 | [Contributor Covenant 2.1](https://www.contributor-covenant.org/version/2/1/code_of_conduct/) | Code of conduct | CODE_OF_CONDUCT | 2026-12-02 | |
+
+New source? Add a row here in the same pull request that cites it.

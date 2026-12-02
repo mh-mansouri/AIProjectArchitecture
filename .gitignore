@@ -1,0 +1,19 @@
+# Personal / per-machine (never publish)
+.private-words
+.claude/settings.local.json
+.claude/skills/
+.env
+.env.*
+*.local.*
+
+# Tool output
+.playwright-mcp/
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini

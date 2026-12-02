@@ -1,0 +1,46 @@
+name: Field report
+description: You used a skill on a real project. Tell us what fit and what broke.
+labels: ["field-report"]
+body:
+  - type: input
+    id: skill
+    attributes:
+      label: Skill and version
+      placeholder: ai-project-architect 0.1.0
+    validations:
+      required: true
+  - type: input
+    id: agent
+    attributes:
+      label: AI agent used
+      placeholder: Claude Code / Codex / Cursor / Copilot / other
+    validations:
+      required: true
+  - type: textarea
+    id: project
+    attributes:
+      label: The project (2-3 lines, no private details)
+    validations:
+      required: true
+  - type: dropdown
+    id: result
+    attributes:
+      label: How did it go?
+      options:
+        - Worked well
+        - Worked with changes
+        - Did not fit
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: What broke or what was missing
+      description: The prompt you used, what the agent did, what you expected.
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy
+      options:
+        - label: I removed secrets, names and private paths from this report
+          required: true

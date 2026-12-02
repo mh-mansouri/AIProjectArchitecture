@@ -1,0 +1,64 @@
+name: reference-review
+
+# Every two weeks, open one issue listing every row of docs/sources.md to re-check.
+# Link liveness is mechanical (links.yml, weekly). Whether a source is still current
+# and reputable needs judgment, so this makes sure that review actually happens.
+# GitHub cron has no "every 2 weeks", so it runs weekly and skips odd weeks counted
+# from the first review date. It never opens a second issue while one is still open.
+
+on:
+  schedule:
+    - cron: "0 6 * * 1" # Mondays 06:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  open-review-issue:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Open (or skip) the reference-review issue
+        uses: actions/github-script@v9
+        with:
+          script: |
+            const fs = require("fs");
+            const FIRST = Date.UTC(2026, 11, 14); // Mon 14 Dec 2026, first review
+            const weeks = Math.floor((Date.now() - FIRST) / (7 * 864e5));
+            if (context.eventName === "schedule" && (weeks < 0 || weeks % 2 !== 0)) {
+              console.log(`Week ${weeks} since first review: off week, skipping.`);
+              return;
+            }
+
+            const title = "Reference review (every 2 weeks)";
+            const open = await github.paginate(github.rest.issues.listForRepo, {
+              owner: context.repo.owner, repo: context.repo.repo, state: "open",
+            });
+            const existing = open.find((i) => i.title === title && !i.pull_request);
+            if (existing) {
+              console.log(`Still open: #${existing.number}, skipping.`);
+              return;
+            }
+
+            const rows = fs.readFileSync("docs/sources.md", "utf8").split("\n")
+              .filter((l) => /^\|\s*\d+\s*\|/.test(l))
+              .map((l) => l.split("|").map((c) => c.trim()))
+              .map((c) => `- [ ] ${c[2]} (last checked ${c[5]})`);
+
+            const body = [
+              "Re-check each source in [`docs/sources.md`](../blob/main/docs/sources.md):",
+              "still online, still current (no newer edition or replacement post), still reputable.",
+              "",
+              ...rows,
+              "",
+              "Then: set **Checked** to today for each row; if anything changed, update the files",
+              "in its **Used in** column, add a CHANGELOG line, and close this issue in that PR.",
+            ].join("\n");
+
+            const created = await github.rest.issues.create({
+              owner: context.repo.owner, repo: context.repo.repo,
+              title, body, labels: ["references"],
+            });
+            console.log(`Opened #${created.data.number}`);

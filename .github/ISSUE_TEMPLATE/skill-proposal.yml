@@ -1,0 +1,32 @@
+name: Skill proposal
+description: Propose a new skill or a big change to an existing one.
+labels: ["skill-proposal"]
+body:
+  - type: textarea
+    id: gap
+    attributes:
+      label: The real gap
+      description: What went wrong on a real project without this skill?
+    validations:
+      required: true
+  - type: dropdown
+    id: rung
+    attributes:
+      label: Lowest rung that would solve it
+      description: See skills/ai-project-architect/references/agency-ladder.md
+      options:
+        - Plain code / script
+        - Tool
+        - Workflow
+        - Skill
+        - Subagent
+        - Multi-agent
+    validations:
+      required: true
+  - type: textarea
+    id: triggers
+    attributes:
+      label: Test prompts
+      description: 3 prompts that should trigger it and 2 that should not.
+    validations:
+      required: true
