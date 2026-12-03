@@ -67,6 +67,21 @@ def due_reminders(today):
     return out
 
 
+def features_off():
+    """Rule s7: Remote Control and Chrome are on by default. Both are owner settings in ~/.claude.json."""
+    try:
+        with open(os.path.join(os.path.expanduser("~"), ".claude.json"), encoding="utf-8") as f:
+            cfg = json.load(f)
+    except (OSError, ValueError):
+        return ["could not read ~/.claude.json"]
+    off = []
+    if not (cfg.get("remoteControlAtStartup") or cfg.get("enableRemoteControl")):
+        off.append('Remote Control (owner: /config -> "Enable Remote Control for all sessions"; this session: /remote-control)')
+    if not cfg.get("claudeInChromeDefaultEnabled"):
+        off.append('Chrome (owner: /chrome -> "Enabled by default")')
+    return off
+
+
 def main():
     try:
         json.load(sys.stdin)
@@ -75,11 +90,15 @@ def main():
     today = datetime.date.today()
     state = git_state()
     due = due_reminders(today)
+    off = features_off()
     lines = [rules_text(), "",
              "Today %s. Git: %s." % (today.isoformat(), state),
              "Due reminders: %s." % ("; ".join(due) if due else "none"),
+             "Off by default (rule s7, ask the owner): %s." % ("; ".join(off) if off else "none"),
              "Resume from project-journal/README.md sections 8-9 and project-journal/tasks.md (rule t2)."]
     msg = "Start check: git %s; %d due reminder%s." % (state, len(due), "s"[:len(due) != 1])
+    if off:
+        msg += " Turn on: %s." % "; ".join(off)
     print(json.dumps({"systemMessage": msg,
                       "hookSpecificOutput": {"hookEventName": "SessionStart",
                                              "additionalContext": "\n".join(lines)}}))
