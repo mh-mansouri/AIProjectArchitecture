@@ -4,7 +4,7 @@ Owner's OK on 2026-12-03 named all four lists. Each list's own rules decided how
 
 | List | How it takes submissions | What we did | Status |
 |---|---|---|---|
-| [karanb192/awesome-claude-skills](https://github.com/karanb192/awesome-claude-skills) | PR, one row per skill | [PR #904](https://github.com/karanb192/awesome-claude-skills/pull/904): one row in "Development & Architecture" | ⏰ open |
+| [karanb192/awesome-claude-skills](https://github.com/karanb192/awesome-claude-skills) | PR, one row per skill | [PR #904](https://github.com/karanb192/awesome-claude-skills/pull/904): one row in "Development & Architecture" | ⏰ open. Link check fails repo-wide: 17 dead links already in their list; ours returns 200 (checked 2026-12-03). Option: one PR fixing their dead links (needs OK). |
 | [ComposioHQ/awesome-claude-skills](https://github.com/ComposioHQ/awesome-claude-skills) | Outside PRs blocked; issue with a compare link | [Issue #2533](https://github.com/ComposioHQ/awesome-claude-skills/issues/2533) + branch `add-ai-project-architect` on the owner's fork | ⏰ open (list has had no merges in 30 days) |
 | [alirezarezvani/claude-skills](https://github.com/alirezarezvani/claude-skills) | Skills live in the repo in its own format; "open an issue if unsure" about overlap | [Issue #1201](https://github.com/alirezarezvani/claude-skills/issues/1201): skill request, offers a port to `dev` | ⏰ waiting for the maintainer's answer |
 | [hesreallyhim/awesome-claude-code](https://github.com/hesreallyhim/awesome-claude-code) | **Web issue form only, by a human**; repo ≥ 14 days old with ongoing commits, or ≥ 100 stars; no `gh` CLI | Nothing yet: eligible from **2026-12-16**. Owner submits the form below | ⏰ owner, from 2026-12-16 |
