@@ -12,7 +12,8 @@ owner types an OK that names them (rule o1).
 - [x] README: status, "Try it", install for Claude Code (plugin or copy), Copilot CLI, others
 - [x] `.claude-plugin/marketplace.json` passes `claude plugin validate ./`
 - [x] LICENSE (MIT), CONTRIBUTING, CODE_OF_CONDUCT, SECURITY, issue + PR templates, CI
-- [ ] Owner's OK: "OK public + release v0.1.0"
+- [x] Owner's OK: "OK public + release v0.1.0" (2026-12-03)
+- [x] Released 2026-12-03: https://github.com/mh-mansouri/AIProjectArchitecture/releases/tag/v0.1.0
 
 ## Repo settings
 

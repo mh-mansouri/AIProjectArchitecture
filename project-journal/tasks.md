@@ -18,7 +18,7 @@ Once the repo is public, each open row gets a GitHub issue link in "link".
 | T-008 | Test the skill in GitHub Copilot CLI (installed, supports skills) | M3 | S | AI | done | 2026-12-03 | Copilot rows in results.md + portability note in research doc | |
 | T-013 | Privacy scan of the whole git history (files + author emails) | M4 | S | AI | done | 2026-12-03 | `check_private.py --history` clean | |
 | T-009 | Prep public: README, description, topics, release notes; then owner's OK | M4 | S | AI → owner OK | done | 2026-12-03 | prep note written; owner's OK given 2026-12-02: "OK if scan is clean" (go public + release v0.1.0 only if T-013 scan is clean) | |
-| T-010 | Go public + release v0.1.0 (tag, notes, skill zip): waits for owner's OK, steps in `release-v0.1.0.md` | M4 | S | AI | todo | 2026-12-06 | repo public, GitHub release exists | |
+| T-010 | Go public + release v0.1.0 (tag, notes, skill zip); owner's OK 2026-12-03 | M4 | S | AI | done | 2026-12-03 | repo public, GitHub release exists | |
 | T-014 | Wrap-up: journal, M5 backlog from dogfood gaps, final report | M4 | S | AI | done | 2026-12-03 | wrap-up session note + backlog rows | |
 | T-015 | Dogfood G1: intake asks platform and stack | M3 | S | AI | done | 2026-12-03 | SKILL.md intake question 2 | |
 | T-016 | Dogfood G2: AGENTS template points only to files the skill creates | M3 | S | AI | done | 2026-12-03 | template session start = tasks.md + newest session note | |
