@@ -42,7 +42,7 @@ Key for **me**: → then / goes to · ≠ is not · OK = the owner's typed line 
 | s4 | Report: table ✅ ❌ ⏰ per task; then "needs you" table | Reports are a ✅ / ❌ / ⏰ table plus a "needs you" table. | 2 Dec |
 | s5 | Reminders in PJ/reminders.md; done → one-off ✅, repeating → next date | Reminders live in one table; done ones get ticked or moved to their next date. | 2 Dec |
 | s6 | Rule change → this file (both columns) → scripts/rules_build.py --check | A rule change goes into this file first. | 2 Dec |
-| s7 | Remote Control + Chrome on in every session; start hook warns if off → ask owner: /config "Enable Remote Control for all sessions" = true, /chrome "Enabled by default", this session /remote-control | Every session runs with Remote Control and the Chrome browser on. Both are one-time owner settings; the start hook warns when either is off. | 3 Dec |
+| s7 | Remote Control + Chrome on in every session; start hook warns if off → ask owner: /config "Enable Remote Control for all sessions" = on (user setting remoteControlAtStartup; a project true is ignored), /chrome "Enabled by default", this session /remote-control | Every session runs with Remote Control and the Chrome browser on. Both are one-time owner settings; the start hook warns when either is off. | 3 Dec |
 
 ## design | Design and docs
 | id | me | you | set |

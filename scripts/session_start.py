@@ -67,17 +67,28 @@ def due_reminders(today):
     return out
 
 
-def features_off():
-    """Rule s7: Remote Control and Chrome are on by default. Both are owner settings in ~/.claude.json."""
+def _json(path):
     try:
-        with open(os.path.join(os.path.expanduser("~"), ".claude.json"), encoding="utf-8") as f:
-            cfg = json.load(f)
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
     except (OSError, ValueError):
-        return ["could not read ~/.claude.json"]
+        return None
+
+
+def features_off():
+    """Rule s7: Remote Control and Chrome are on by default.
+
+    Remote Control: remoteControlAtStartup in the user's ~/.claude/settings.json (a project true is
+    ignored, a project false wins). Chrome: claudeInChromeDefaultEnabled in ~/.claude.json.
+    """
+    home = os.path.expanduser("~")
+    user = _json(os.path.join(home, ".claude", "settings.json")) or {}
+    project_false = any((_json(os.path.join(ROOT, ".claude", n)) or {}).get("remoteControlAtStartup") is False
+                        for n in ("settings.json", "settings.local.json"))
     off = []
-    if not (cfg.get("remoteControlAtStartup") or cfg.get("enableRemoteControl")):
-        off.append('Remote Control (owner: /config -> "Enable Remote Control for all sessions"; this session: /remote-control)')
-    if not cfg.get("claudeInChromeDefaultEnabled"):
+    if user.get("remoteControlAtStartup") is not True or project_false:
+        off.append('Remote Control (owner: /config -> "Enable Remote Control for all sessions" = on; this session: /remote-control)')
+    if not (_json(os.path.join(home, ".claude.json")) or {}).get("claudeInChromeDefaultEnabled"):
         off.append('Chrome (owner: /chrome -> "Enabled by default")')
     return off
 
