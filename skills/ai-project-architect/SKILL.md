@@ -3,7 +3,7 @@ name: ai-project-architect
 description: Plan and set up a software project that will be built with AI coding tools (Claude Code, Codex, Cursor, Copilot) or that calls an LLM inside it (chatbot, RAG, agent). Scopes it, splits it into parts, picks the simplest option per part (plain code, tool, workflow, skill, single agent, subagent or multi-agent), writes a one-page design with an AI layer (agent instructions, skills, hooks, evals, token budget) and creates starter files, tasks and a project journal. Use this whenever someone starts, plans or structures a new app, tool or side project that they will build with AI or that puts an LLM inside it, even a small one, and even if they only ask "where do I start?" or "how should I structure this?". Also use for "should this be an agent or a skill?", cutting token use or agent sprawl in an AI setup, and setting up AGENTS.md, rules, tasks or hand-offs. Not for writing or fixing one piece of code, or general questions about AI.
 license: MIT
 metadata:
-  version: "0.1.0-rc"
+  version: "0.1.0"
   repo: "https://github.com/mh-mansouri/AIProjectArchitecture"
 ---
 

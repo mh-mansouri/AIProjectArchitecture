@@ -4,9 +4,11 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions: [Sem
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-03
+
 ### Added
 
-- `ai-project-architect` skill (draft): intake, agency ladder, fusion method, token rules, templates.
+- `ai-project-architect` skill: intake, agency ladder, fusion method, token rules, templates.
 - Repo process: rules file, session-start and session-size hooks, project journal, validators, CI.
 - Eval cases for `ai-project-architect`: 6 should-trigger, 4 should-not-trigger, 2 output-quality.
 - `scripts/run_evals.py`: runs each eval case headless with Claude Code in a clean temp folder, grades with code checks plus a judge model, appends to `results.md`.
@@ -25,3 +27,6 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions: [Sem
   - `CLAUDE.md` is the single line `@AGENTS.md`.
   - From the dogfood run: intake asks platform and stack; restates what the request already says and skips answered questions; commands like `git init` are listed apart from files; `AGENTS.template.md` points only to files the skill creates.
 - Eval runner hides the user's own `~/.claude/CLAUDE.md` (`claudeMdExcludes`), so personal style rules can't bias results.
+
+[Unreleased]: https://github.com/mh-mansouri/AIProjectArchitecture/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/mh-mansouri/AIProjectArchitecture/releases/tag/v0.1.0
