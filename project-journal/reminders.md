@@ -5,7 +5,7 @@ When done: one-off → `✅`; repeating → move "due" to the next date.
 
 | due | task | repeat | status |
 |---|---|---|---|
-| 2026-12-03 | Wrap-up day 1: T-004 cases → T-012 runner → T-005 run tests → T-006 fix + re-run. Skip what the timed runs (09:07, 14:13) already did | one-off | |
+| 2026-12-03 | Wrap-up day 1: T-004 cases → T-012 runner → T-005 run tests → T-006 fix + re-run. Skip what the timed runs (09:07, 14:13) already did | one-off | ✅ |
 | 2026-12-04 | Wrap-up day 2: T-007 dogfood → T-008 Copilot CLI test. Skip what the timed runs (09:13, 14:17) already did | one-off | |
 | 2026-12-05 | Wrap-up day 3: T-013 history privacy scan → T-009 public prep → ask owner for "OK public + release v0.1.0" | one-off | |
 | 2026-12-06 | Wrap-up day 4: T-010 go public + release (only with OK) → T-014 wrap-up report | one-off | |

@@ -10,3 +10,13 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions: [Sem
 - Repo process: rules file, session-start and session-size hooks, project journal, validators, CI.
 - Eval cases for `ai-project-architect`: 6 should-trigger, 4 should-not-trigger, 2 output-quality.
 - `scripts/run_evals.py`: runs each eval case headless with Claude Code in a clean temp folder, grades with code checks plus a judge model, appends to `results.md`.
+
+### Changed
+
+- `ai-project-architect` 0.1.0-rc (from eval results: 7/12 → 12/12):
+  - Description triggers on "where do I start?" / "how should I structure this?" and small projects; says what it is not for.
+  - Hard rules at the top: no file written before the owner's OK on the file list.
+  - Intake once: new project → questions with defaults; concrete job → draft with assumptions, ≤ 3 questions. No more questions after the owner answers.
+  - Fixed plan reply format (assumptions, parts, design, risks, runtime LLM eval + token budget, instruction files, first tasks, file list).
+  - `CLAUDE.md` is the single line `@AGENTS.md`.
+- Eval runner hides the user's own `~/.claude/CLAUDE.md` (`claudeMdExcludes`), so personal style rules can't bias results.

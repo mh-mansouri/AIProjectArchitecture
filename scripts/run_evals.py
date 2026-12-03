@@ -11,8 +11,8 @@ How a case is judged:
   Should trigger      pass = skill loaded AND a judge model agrees with "Pass when"
   Output quality      two turns (base prompt, then the follow-up); judge checks "Pass when"
 
-Clean setup: `--setting-sources project` (no user CLAUDE.md, skills, plugins or settings),
-`--strict-mcp-config` (no MCP servers), `--no-session-persistence` where possible. Uses your
+Clean setup: `--setting-sources project` (no user skills, plugins or settings),
+`claudeMdExcludes` (no user CLAUDE.md), `--strict-mcp-config` (no MCP servers), `--no-session-persistence` where possible. Uses your
 normal Claude Code login. Two-turn cases need a saved session; its folder is deleted after.
 
     python scripts/run_evals.py                       all cases of ai-project-architect
@@ -40,6 +40,9 @@ SECTIONS = {"should trigger": "trigger", "should not trigger": "no-trigger", "ou
 FOLLOW_UP = re.compile(r'^([A-Z]\d+),\s*then\s+(?:answer the intake:\s*)?"(.+)"$')
 WRITE_TOOLS = {"Write", "Edit", "NotebookEdit"}
 TEMP_PREFIX = "aipa-eval-"
+# --setting-sources does not stop the user's own ~/.claude/CLAUDE.md (and rules) from loading;
+# this setting does, so personal style rules can't bias the result.
+ISOLATE = json.dumps({"claudeMdExcludes": ["**/.claude/CLAUDE.md", "**/.claude/rules/**"]})
 JUDGE_SCHEMA = json.dumps({
     "type": "object",
     "properties": {"pass": {"type": "boolean"}, "reason": {"type": "string"}},
@@ -143,8 +146,8 @@ def judge(claude, case, turns, info, model, log_path):
     work = tempfile.mkdtemp(prefix=TEMP_PREFIX + "judge-")
     try:
         args = ["--output-format", "json", "--json-schema", JUDGE_SCHEMA, "--tools", "",
-                "--setting-sources", "project", "--strict-mcp-config", "--no-session-persistence",
-                "--max-turns", "3"]
+                "--setting-sources", "project", "--settings", ISOLATE, "--strict-mcp-config",
+                "--no-session-persistence", "--max-turns", "3"]
         if model:
             args += ["--model", model]
         proc = subprocess.run([claude, "-p", *args], cwd=work, input=prompt,
@@ -182,7 +185,7 @@ def run_case(case, opts, claude, run_dir):
     shutil.copytree(os.path.join(ROOT, "skills", opts.skill),
                     os.path.join(work, ".claude", "skills", opts.skill))
     base = ["--output-format", "stream-json", "--verbose", "--setting-sources", "project",
-            "--strict-mcp-config", "--max-turns", str(opts.max_turns),
+            "--settings", ISOLATE, "--strict-mcp-config", "--max-turns", str(opts.max_turns),
             "--max-budget-usd", str(opts.budget)]
     if opts.model:
         base += ["--model", opts.model]
@@ -219,7 +222,10 @@ def save_results(path, results, opts, claude_version):
     if not os.path.exists(path):
         lines += [f"# Eval results — {opts.skill}", "",
                   "Written by `scripts/run_evals.py`. Newest run at the bottom.", ""]
-    lines += [f"## {stamp} — Claude Code {claude_version}, model {', '.join(models)}, "
+    skill_md = open(os.path.join(ROOT, "skills", opts.skill, "SKILL.md"), encoding="utf-8").read()
+    m = re.search(r'^\s*version:\s*"?([^"\r\n]+)"?', skill_md, re.M)
+    lines += [f"## {stamp} — skill {m.group(1) if m else '?'}, Claude Code {claude_version}, "
+              f"model {', '.join(models)}, "
               f"judge {opts.judge_model or 'CLI default'} — {passed}/{len(results)} pass", "",
               "| # | kind | result | note |", "|---|---|---|---|"]
     for r in results:

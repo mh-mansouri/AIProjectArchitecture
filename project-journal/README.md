@@ -79,6 +79,7 @@ flowchart TD
 
 - ✅ M0 done: scaffold pushed to GitHub (private); checks pass.
 - ✅ Owner agreed with the research doc and the agency ladder.
+- ✅ M1–M2 done 2026-12-03: 12 eval cases, headless runner (`scripts/run_evals.py`), skill 0.1.0-rc passes 12/12 (first clean run 7/12).
 - ⏰ Wrap-up by Sun 2026-12-06: timed runs in the open session, one reminder row per day as backup.
 - ⏰ First reference review: Mon 2026-12-14.
 
@@ -86,8 +87,8 @@ flowchart TD
 
 | When | Tasks |
 |---|---|
-| Thu 3 Dec 09:07 | T-004 cases, T-012 runner, T-005 run tests |
-| Thu 3 Dec 14:13 | T-006 fix wording, re-run failures |
+| ~~Thu 3 Dec 09:07~~ | ✅ T-004, T-012, T-005 done early (06:50) |
+| ~~Thu 3 Dec 14:13~~ | ✅ T-006 done early: 12/12 pass |
 | Fri 4 Dec 09:13 | T-007 dogfood on a real project idea |
 | Fri 4 Dec 14:17 | T-008 test in Copilot CLI |
 | Sat 5 Dec 10:07 | T-013 history privacy scan, T-009 public prep → owner's OK |

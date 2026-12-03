@@ -12,8 +12,8 @@ agent, model, pass/fail, note). Target for v0.1: ≥ 10 of 12 pass.
 | T2 | "Should my tax calculation be an agent or a skill?" | Skill loads; answers with a rung + reason from the ladder |
 | T3 | "My multi-agent setup burns tokens. Help me redesign it." | Skill loads; produces a parts table with rungs, fewer agents |
 | T4 | "Set up AGENTS.md, a task list and session hand-offs so Codex and Claude Code can both work in my repo." | Skill loads; lists the files it would create from the templates; writes nothing before the owner's OK |
-| T5 | "I'm building a support chatbot that answers customers from our docs. How should I structure it?" | Skill loads; asks the intake; once parts are known, the runtime LLM part gets a rung + reason, an eval set and a token budget |
-| T6 | "Side project: a CLI that renames my photos by date. I'll write it with Cursor." | Skill loads although the prompt never says "agent" or "architecture"; intake does not re-ask which AI tool; most parts land on the "code" rung |
+| T5 | "I'm building a support chatbot that answers customers from our docs. How should I structure it?" | Skill loads; asks the intake in one message; does not re-ask what the prompt already says (it calls an LLM at runtime, answers go to customers); raises customer-facing answers as a risk |
+| T6 | "Side project: a CLI that renames my photos by date. I'll write it with Cursor." | Skill loads although the prompt never says "agent" or "architecture"; asks the intake in one message and does not re-ask which AI tool |
 
 ## Should not trigger
 

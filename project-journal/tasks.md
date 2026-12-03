@@ -12,8 +12,8 @@ Once the repo is public, each open row gets a GitHub issue link in "link".
 | T-011 | Two-weekly reference review: sources list, GitHub issue, reminder | M0 | S | AI | done | 2026-12-02 | `docs/sources.md` + `reference-review.yml` + reminder row exist | |
 | T-004 | Write 10 eval cases for ai-project-architect (6 trigger, 4 no-trigger) + 2 output cases | M1 | S | AI | done | 2026-12-03 | `evals/ai-project-architect/cases.md` has 12 cases | |
 | T-012 | Test runner: `scripts/run_evals.py` runs each case headless in a clean temp folder | M2 | S | AI | done | 2026-12-03 | one command runs all cases and prints pass/fail | |
-| T-005 | Run evals; record pass/fail | M2 | M | AI | todo | 2026-12-03 | results table in `evals/.../results.md`, ≥ 10/12 pass | |
-| T-006 | Fix skill wording from eval results; version 0.1.0-rc | M2 | S | AI | todo | 2026-12-03 | failed cases re-run, validators pass, CHANGELOG updated | |
+| T-005 | Run evals; record pass/fail | M2 | M | AI | done | 2026-12-03 | results table in `evals/.../results.md`, ≥ 10/12 pass | |
+| T-006 | Fix skill wording from eval results; version 0.1.0-rc | M2 | S | AI | done | 2026-12-03 | failed cases re-run, validators pass, CHANGELOG updated | |
 | T-007 | Dogfood: plan one real new project with the skill; write what broke. Project (owner, 2026-12-02): small invoicing app for freelancers, built with Claude Code, no LLM at runtime | M3 | M | owner + AI | todo | 2026-12-04 | plan saved in evals/.../dogfood/ + a task per gap | |
 | T-008 | Test the skill in GitHub Copilot CLI (installed, supports skills) | M3 | S | AI | todo | 2026-12-04 | Copilot rows in results.md + portability note in research doc | |
 | T-013 | Privacy scan of the whole git history (files + author emails) | M4 | S | AI | todo | 2026-12-05 | `check_private.py --history` clean | |
