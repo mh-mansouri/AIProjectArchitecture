@@ -23,8 +23,8 @@ Once the repo is public, each open row gets a GitHub issue link in "link".
 | T-015 | Dogfood G1: intake asks platform and stack | M3 | S | AI | done | 2026-12-03 | SKILL.md intake question 2 | |
 | T-016 | Dogfood G2: AGENTS template points only to files the skill creates | M3 | S | AI | done | 2026-12-03 | template session start = tasks.md + newest session note | |
 | T-017 | Dogfood G3: commands (`git init`) listed apart from files, own OK | M3 | S | AI | done | 2026-12-03 | SKILL.md Step 5 line | |
-| T-018 | Dogfood G4: token-rules budget → session-limit table (needs sources) | M5 | S | AI | todo | | table in `references/token-rules.md` with source links | |
-| T-019 | Check interactive plugin install reads reference files without extra prompts | M5 | S | AI | todo | | install from marketplace in a fresh session; note result in decision 0002 | |
+| T-018 | Dogfood G4: token-rules budget → session-limit table (needs sources) | M5 | S | AI | todo | | table in `references/token-rules.md` with source links |[#1](https://github.com/mh-mansouri/AIProjectArchitecture/issues/1) |
+| T-019 | Check interactive plugin install reads reference files without extra prompts | M5 | S | AI | todo | | install from marketplace in a fresh session; note result in decision 0002 |[#2](https://github.com/mh-mansouri/AIProjectArchitecture/issues/2) |
 | T-020 | Submit v0.1.0 to 4 skill lists (owner's OK 2026-12-03) | M4 | S | AI → owner | doing | 2026-12-16 | 3 submitted; awesome-claude-code by owner's web form from 2026-12-16 | [submissions.md](submissions.md) |
 
 <details><summary>Archive</summary>
