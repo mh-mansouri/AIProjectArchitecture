@@ -54,3 +54,19 @@ workflow → skill → one agent → subagent → multi-agent) and combine it wi
 design (the "fusion method"). See
 [agency-ladder.md](../../skills/ai-project-architect/references/agency-ladder.md) and
 [fusion-method.md](../../skills/ai-project-architect/references/fusion-method.md).
+
+## Portability check (2026-12-03)
+
+Same skill folder, same 12 eval cases, no changes for either tool
+([results](../../evals/ai-project-architect/results.md)):
+
+| Agent | Where it finds the skill | Result |
+|---|---|---|
+| Claude Code 2.1.335 (Opus 5.5) | `.claude/skills/`, or as a plugin | 11/12 |
+| GitHub Copilot CLI 1.0.119 (auto model) | `.github/skills/`, `.agents/skills/`, `.claude/skills/`, `~/.copilot/skills/` ([`copilot skill --help`](https://docs.github.com/copilot/concepts/agents/copilot-cli/about-cli-plugins)) | 12/12 |
+
+Findings: writing to the open spec was enough; Copilot used the description to pick the
+skill exactly as Claude Code did. One early probe in auto mode was routed to a small model
+that answered directly without the skill; the full runs afterwards loaded it in every
+trigger case. Pinned Claude models were not available on the tested Copilot plan, so only
+auto mode was tested there.

@@ -1,0 +1,12 @@
+{
+  "name": "ai-project-architecture",
+  "description": "Agent Skills for planning and building projects with AI coding agents without wasting tokens or over-building with many agents.",
+  "owner": { "name": "mh-mansouri" },
+  "plugins": [
+    {
+      "name": "ai-project-architecture",
+      "source": "./",
+      "description": "ai-project-architect skill: scope a project, pick the simplest option per part (code, tool, workflow, skill, agent), write a one-page design and scaffold AGENTS.md, rules, tasks and a journal."
+    }
+  ]
+}

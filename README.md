@@ -4,8 +4,19 @@ Open-source **Agent Skills** that help anyone plan and build a project with AI c
 (Claude Code, Codex, Cursor, Copilot, Gemini CLI and others) without wasting tokens or
 over-building with "many agents".
 
-> Status: **M0 – scaffold** (2026-12-02). Not ready for use yet. See the
-> [project journal](project-journal/README.md) for where things stand.
+> Status: **v0.1.0** — first release of the `ai-project-architect` skill.
+> Test results: [evals/ai-project-architect/results.md](evals/ai-project-architect/results.md).
+
+## Try it
+
+Install the skill (below), open an empty folder, and ask your agent:
+
+> "I want to build an invoicing app with Claude Code. Where do I start?"
+
+It asks a few questions once (each with a default), then gives one plan: parts, the
+simplest option for each, a one-page design, risks, first tasks with "done" checks, and the
+starter files it would create. Nothing is written until you say OK. A real run:
+[evals/ai-project-architect/dogfood/](evals/ai-project-architect/dogfood/README.md).
 
 ## The idea in one picture
 
@@ -34,22 +45,24 @@ Why: [docs/research/2026-12-02-skills-vs-agents.md](docs/research/2026-12-02-ski
 
 | Path | What it is |
 |---|---|
-| [`skills/ai-project-architect/`](skills/ai-project-architect/SKILL.md) | The main skill (draft): scope a project, choose a rung per part, write the design, scaffold the files |
+| [`skills/ai-project-architect/`](skills/ai-project-architect/SKILL.md) | The main skill: scope a project, choose a rung per part, write the design, scaffold the files |
 | [`rules/rules.md`](rules/rules.md) | The rules AI sessions follow here (tokens, safety, sessions, docs) |
 | [`project-journal/`](project-journal/README.md) | Roadmap, tasks, decisions and hand-offs. Open this first in any new session |
 | [`AGENTS.md`](AGENTS.md) | Short instructions for any AI coding agent working in this repo |
-| [`evals/`](evals/) | Test prompts that check the skill triggers and behaves |
-| [`scripts/`](scripts/) | Hooks and checks (session start, token guard, rules and skill validators) |
+| [`evals/`](evals/) | Test prompts, results and a real dogfood run |
+| [`scripts/`](scripts/) | Hooks and checks (session start, token guard, validators, privacy scan, eval runner) |
 
-## Install (once v0.1 ships)
+## Install
 
-Copy a skill folder into your agent's skills folder:
-
-| Agent | Folder |
+| Agent | How |
 |---|---|
-| Claude Code (one project) | `.claude/skills/<skill-name>/` |
-| Claude Code (all projects) | `~/.claude/skills/<skill-name>/` |
-| Other agents | See your agent's docs for [Agent Skills](https://agentskills.io) support |
+| Claude Code, as a plugin (all projects) | `/plugin install ai-project-architecture --marketplace mh-mansouri/AIProjectArchitecture` (Claude Code 2.1.275+), or `/plugin marketplace add mh-mansouri/AIProjectArchitecture` then `/plugin install ai-project-architecture@ai-project-architecture` |
+| Claude Code, copy the folder | `skills/ai-project-architect/` → `.claude/skills/` (one project) or `~/.claude/skills/` (all projects) |
+| GitHub Copilot CLI | Copy the folder to `.github/skills/`, `.claude/skills/` or `~/.copilot/skills/`, or run `copilot skill add <folder>` |
+| Other agents | Any agent that supports [Agent Skills](https://agentskills.io): copy the folder where it looks for skills |
+
+Sources: [Claude Code plugin marketplaces](https://code.claude.com/docs/en/plugin-marketplaces);
+Copilot CLI paths from `copilot skill --help` (v1.0.119).
 
 ## Contributing
 

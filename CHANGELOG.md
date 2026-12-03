@@ -10,6 +10,10 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions: [Sem
 - Repo process: rules file, session-start and session-size hooks, project journal, validators, CI.
 - Eval cases for `ai-project-architect`: 6 should-trigger, 4 should-not-trigger, 2 output-quality.
 - `scripts/run_evals.py`: runs each eval case headless with Claude Code in a clean temp folder, grades with code checks plus a judge model, appends to `results.md`.
+- `run_evals.py --agent copilot`: same cases in GitHub Copilot CLI (Claude still judges).
+- `check_private.py --history`: scans every past file version, commit message and author email.
+- `.claude-plugin/marketplace.json`: install as a Claude Code plugin from this repo.
+- Dogfood run on a real project idea (invoicing app): `evals/ai-project-architect/dogfood/`.
 
 ### Changed
 
@@ -19,4 +23,5 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions: [Sem
   - Intake once: new project → questions with defaults; concrete job → draft with assumptions, ≤ 3 questions. No more questions after the owner answers.
   - Fixed plan reply format (assumptions, parts, design, risks, runtime LLM eval + token budget, instruction files, first tasks, file list).
   - `CLAUDE.md` is the single line `@AGENTS.md`.
+  - From the dogfood run: intake asks platform and stack; restates what the request already says and skips answered questions; commands like `git init` are listed apart from files; `AGENTS.template.md` points only to files the skill creates.
 - Eval runner hides the user's own `~/.claude/CLAUDE.md` (`claudeMdExcludes`), so personal style rules can't bias results.

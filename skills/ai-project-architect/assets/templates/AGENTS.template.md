@@ -5,9 +5,9 @@ Short instructions for any AI coding agent in this repo. Facts and hard rules on
 
 ## Start of every session
 
-1. Read `project-journal/README.md` "Current Status" and "Next Steps". Do not re-read old chats.
+1. Read the open rows in `project-journal/tasks.md` and the newest note in
+   `project-journal/sessions/` (if any). Do not re-read old chats.
 2. Read `rules/rules.md`.
-3. Check `project-journal/reminders.md` for anything due.
 
 ## What this project is
 

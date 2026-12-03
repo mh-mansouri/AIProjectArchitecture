@@ -19,6 +19,9 @@ normal Claude Code login. Two-turn cases need a saved session; its folder is del
     python scripts/run_evals.py --cases T1,N2         some cases
     python scripts/run_evals.py --model sonnet        model under test (default: CLI default)
     python scripts/run_evals.py --no-save             print only, don't touch results.md
+    python scripts/run_evals.py --agent copilot --model claude-sonnet-5.5
+                                                      same cases in GitHub Copilot CLI (it reads
+                                                      .claude/skills/ too); Claude still judges
 
 Exit code 0 when every case passes, 1 otherwise.
 """
@@ -167,6 +170,56 @@ def judge(claude, case, turns, info, model, log_path):
         return False, "judge output unreadable (see run log)"
 
 
+def run_copilot(copilot, cwd, prompt, sid, first, model, log_path):
+    """One `copilot -p` call (JSONL output). No writes or shell, no AGENTS.md-style instructions."""
+    args = [copilot, "-p", prompt, "--output-format", "json", "--no-custom-instructions",
+            "--deny-tool=write", "--deny-tool=shell",
+            ("--session-id=" if first else "--resume=") + sid]
+    if model:
+        args += ["--model", model]
+    proc = subprocess.run(args, cwd=cwd, stdin=subprocess.DEVNULL, capture_output=True, text=True,
+                          encoding="utf-8", errors="replace", timeout=900)
+    with open(log_path, "a", encoding="utf-8") as f:
+        f.write(proc.stdout)
+        if proc.stderr.strip():
+            f.write(json.dumps({"type": "stderr", "text": proc.stderr[-4000:]}) + "\n")
+    events = []
+    for line in proc.stdout.splitlines():
+        try:
+            events.append(json.loads(line))
+        except json.JSONDecodeError:
+            pass
+    return events
+
+
+def summarize_copilot(events, skill):
+    """Same shape as summarize(), from Copilot CLI's JSONL events."""
+    info = {"loaded": False, "writes": [], "steps": [], "model": "", "cost": 0.0}
+    for e in events:
+        t, d = e.get("type"), e.get("data") or {}
+        if t == "session.error":
+            info["error"] = d.get("message", "unknown error")
+        elif t == "assistant.message":
+            info["model"] = d.get("model", info["model"])
+            if (d.get("content") or "").strip():
+                info["steps"].append("ASSISTANT: " + d["content"].strip())
+        elif t == "tool.execution_start":
+            name, args = d.get("toolName", ""), json.dumps(d.get("arguments") or {})
+            info["steps"].append(f"TOOL {name}: {args[:300]}")
+            norm = args.replace("\\\\", "/").replace("\\", "/")
+            if skill in args and ("skill" in name.lower() or f"skills/{skill}/SKILL.md" in norm):
+                info["loaded"] = True
+            if name.lower() in {"write", "edit", "create", "str_replace_editor"}:
+                info["writes"].append(args[:120])
+    return info
+
+
+def drop_copilot_session(sid):
+    path = os.path.join(os.path.expanduser("~"), ".copilot", "session-state", sid)
+    if re.fullmatch(r"[0-9a-f-]{36}", sid) and os.path.isdir(path):
+        shutil.rmtree(path, ignore_errors=True)
+
+
 def drop_project_dir(work):
     """Delete the session folder Claude Code made for our temp dir, and nothing else.
 
@@ -190,31 +243,40 @@ def run_case(case, opts, claude, run_dir):
     if opts.model:
         base += ["--model", opts.model]
     events = []
+    sid = str(uuid.uuid4())
     try:
-        if len(case["turns"]) == 1:
+        if opts.agent == "copilot":
+            for i, turn in enumerate(case["turns"]):
+                events += run_copilot(opts.copilot, work, turn, sid, i == 0, opts.model, log)
+            info = summarize_copilot(events, opts.skill)
+        elif len(case["turns"]) == 1:
             events = run_claude(claude, work, [case["turns"][0], *base, "--no-session-persistence"], log)
         else:
-            sid = str(uuid.uuid4())
             events = run_claude(claude, work, [case["turns"][0], *base, "--session-id", sid], log)
             for turn in case["turns"][1:]:
                 events += run_claude(claude, work, [turn, *base, "--resume", sid], log)
-        info = summarize(events, opts.skill)
-        if case["kind"] == "no-trigger":
+        if opts.agent == "claude":
+            info = summarize(events, opts.skill)
+        if not info["steps"]:
+            ok, why = False, "agent gave no output: " + info.get("error", "runner error, see log")
+        elif case["kind"] == "no-trigger":
             ok, why = not info["loaded"], "skill did not load" if not info["loaded"] else "skill loaded"
         elif case["kind"] == "trigger" and not info["loaded"]:
             ok, why = False, "skill did not load"
         else:
             ok, why = judge(claude, case, case["turns"], info, opts.judge_model, log)
     except subprocess.TimeoutExpired:
-        info, ok, why = summarize(events, opts.skill), False, "timed out"
+        ok, why = False, "timed out"
     finally:
         drop_project_dir(work)
+        if opts.agent == "copilot":
+            drop_copilot_session(sid)
         shutil.rmtree(work, ignore_errors=True)
     return {"id": case["id"], "kind": case["kind"], "pass": ok, "note": why,
             "model": info["model"], "cost": info["cost"], "loaded": info["loaded"]}
 
 
-def save_results(path, results, opts, claude_version):
+def save_results(path, results, opts, agent_version):
     stamp = dt.datetime.now().strftime("%Y-%m-%d %H:%M")
     passed = sum(r["pass"] for r in results)
     models = sorted({r["model"] for r in results if r["model"]}) or ["?"]
@@ -224,7 +286,7 @@ def save_results(path, results, opts, claude_version):
                   "Written by `scripts/run_evals.py`. Newest run at the bottom.", ""]
     skill_md = open(os.path.join(ROOT, "skills", opts.skill, "SKILL.md"), encoding="utf-8").read()
     m = re.search(r'^\s*version:\s*"?([^"\r\n]+)"?', skill_md, re.M)
-    lines += [f"## {stamp} — skill {m.group(1) if m else '?'}, Claude Code {claude_version}, "
+    lines += [f"## {stamp} — skill {m.group(1) if m else '?'}, {agent_version}, "
               f"model {', '.join(models)}, "
               f"judge {opts.judge_model or 'CLI default'} — {passed}/{len(results)} pass", "",
               "| # | kind | result | note |", "|---|---|---|---|"]
@@ -242,6 +304,9 @@ def main():
     ap.add_argument("--model", help="model under test (default: Claude Code's default)")
     ap.add_argument("--judge-model", default="sonnet", help="model that grades (default: sonnet)")
     ap.add_argument("--claude", help="path to the claude CLI")
+    ap.add_argument("--agent", choices=["claude", "copilot"], default="claude",
+                    help="agent under test (Claude still judges)")
+    ap.add_argument("--copilot", default=shutil.which("copilot"), help="path to the copilot CLI")
     ap.add_argument("--workers", type=int, default=4, help="cases run in parallel")
     ap.add_argument("--max-turns", type=int, default=12)
     ap.add_argument("--budget", type=float, default=3.0, help="max USD per claude call")
@@ -250,8 +315,14 @@ def main():
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
     claude = find_claude(opts.claude)
-    version = subprocess.run([claude, "--version"], capture_output=True, text=True,
-                             stdin=subprocess.DEVNULL).stdout.split(" ")[0].strip()
+    version = "Claude Code " + subprocess.run([claude, "--version"], capture_output=True, text=True,
+                                              stdin=subprocess.DEVNULL).stdout.split(" ")[0].strip()
+    if opts.agent == "copilot":
+        if not opts.copilot:
+            sys.exit("copilot CLI not found: pass --copilot PATH")
+        out = subprocess.run([opts.copilot, "--version"], capture_output=True, text=True,
+                             stdin=subprocess.DEVNULL).stdout
+        version = "Copilot CLI " + (re.findall(r"\d+\.\d+\.\d+", out) or ["?"])[0]
     eval_dir = os.path.join(ROOT, "evals", opts.skill)
     cases = parse_cases(os.path.join(eval_dir, "cases.md"))
     if opts.cases:
@@ -261,7 +332,7 @@ def main():
         sys.exit("no cases found")
     run_dir = os.path.join(eval_dir, "runs", dt.datetime.now().strftime("%Y%m%d-%H%M%S"))
     os.makedirs(run_dir, exist_ok=True)
-    print(f"Running {len(cases)} case(s) with Claude Code {version}; logs in {os.path.relpath(run_dir, ROOT)}")
+    print(f"Running {len(cases)} case(s) with {version}; logs in {os.path.relpath(run_dir, ROOT)}")
 
     with ThreadPoolExecutor(max_workers=max(1, opts.workers)) as pool:
         results = list(pool.map(lambda c: run_case(c, opts, claude, run_dir), cases))

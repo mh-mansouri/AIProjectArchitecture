@@ -23,5 +23,7 @@ the "change" column.
 | 10 | [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/) | Changelog format | CHANGELOG | 2026-12-02 | |
 | 11 | [Semantic Versioning](https://semver.org/) | Version bumps | CONTRIBUTING, CHANGELOG | 2026-12-02 | |
 | 12 | [Contributor Covenant 2.1](https://www.contributor-covenant.org/version/2/1/code_of_conduct/) | Code of conduct | CODE_OF_CONDUCT | 2026-12-02 | |
+| 13 | [Claude Code: plugin marketplaces](https://code.claude.com/docs/en/plugin-marketplaces) | `.claude-plugin/marketplace.json` format, install commands | README, `.claude-plugin/marketplace.json` | 2026-12-03 | |
+| 14 | [GitHub Copilot CLI: about plugins](https://docs.github.com/copilot/concepts/agents/copilot-cli/about-cli-plugins) + `copilot skill --help` (v1.0.119) | Copilot reads skills from `.github/skills/`, `.claude/skills/`, `~/.copilot/skills/` | README, research doc | 2026-12-03 | |
 
 New source? Add a row here in the same pull request that cites it.

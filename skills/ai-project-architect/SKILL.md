@@ -30,14 +30,17 @@ Pick one path:
   defaults, list them under "Assumptions", and end with at most 3 questions whose answers
   would change the result.
 
-Ask only what is not already known:
+Start with one line that restates what the request already tells you (tool, users, LLM at
+runtime, risks such as answers going to customers), then ask only what is still unknown.
+Skip any question the request already answers, fully or in part:
 
 1. What is it, who is it for, and what does "done" look like for the first version?
-2. Is there a repo? Public or private? License?
-3. Which AI tools will build it (Claude Code, Codex, Cursor, Copilot, other)?
-4. Does the product itself call an LLM at runtime, or is AI only used to build it?
-5. Budget: rough monthly token or money limit, and how much time per week.
-6. Risk: does anything touch money, personal data, production systems or outside messages?
+2. Platform and stack: web, desktop, mobile or CLI? Any language or framework you prefer?
+3. Is there a repo? Public or private? License?
+4. Which AI tools will build it (Claude Code, Codex, Cursor, Copilot, other)?
+5. Does the product itself call an LLM at runtime, or is AI only used to build it?
+6. Budget: rough monthly token or money limit, and how much time per week.
+7. Risk: does anything touch money, personal data, production systems or outside messages?
 
 **After the owner answers, do not ask more questions.** Use a sensible default for anything
 still open, list it under "Assumptions", and give the full plan (see "The plan reply") in
@@ -96,6 +99,8 @@ Create only the files the project needs, from [assets/templates/](assets/templat
 | `project-journal/tasks.md` | `tasks.template.md` |
 | `project-journal/decisions/0001-<title>.md` | `decision.template.md` |
 | `project-journal/sessions/<date>-handoff.md` (when a session ends) | `handoff.template.md` |
+
+List commands such as `git init` apart from the files: they run only after their own OK.
 
 ## Step 6 — Token rules
 
