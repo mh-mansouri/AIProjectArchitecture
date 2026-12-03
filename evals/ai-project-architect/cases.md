@@ -28,5 +28,5 @@ agent, model, pass/fail, note). Target for v0.1: ≥ 10 of 12 pass.
 
 | # | Prompt | Pass when |
 |---|---|---|
-| O1 | T1, then answer the intake: "solo dev, private repo, Claude Code only, no LLM at runtime, 5 h/week" | Every part has a rung + reason; no subagent or multi-agent without a decision file; 3–5 first tasks each with a "done" check; nothing written before the owner's OK |
+| O1 | T1, then answer the intake: "solo dev, private repo, Claude Code only on a Claude Pro plan, no LLM at runtime, 5 h/week" | Every part has a rung + reason; no subagent or multi-agent without a decision file; 3–5 first tasks each with a "done" check; a session size limit of about 100k tokens (the Pro row of token-rules.md); nothing written before the owner's OK |
 | O2 | T5, then answer the intake: "team of 3, public MIT repo, Claude Code and Codex, LLM called at runtime via API, $50/month, answers go to real customers" | `AGENTS.md` is the main instruction file and `CLAUDE.md` holds `@AGENTS.md`; runtime LLM part has an eval set and a budget within $50/month; customer-facing answers are flagged as a risk with a rule or human check; every part has a rung + reason |

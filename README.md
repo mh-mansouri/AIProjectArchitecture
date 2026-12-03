@@ -61,8 +61,19 @@ Why: [docs/research/2026-12-02-skills-vs-agents.md](docs/research/2026-12-02-ski
 | GitHub Copilot CLI | Copy the folder to `.github/skills/`, `.claude/skills/` or `~/.copilot/skills/`, or run `copilot skill add <folder>` |
 | Other agents | Any agent that supports [Agent Skills](https://agentskills.io): copy the folder where it looks for skills |
 
+**Plugin install: one permission prompt.** The plugin lives outside your project, so Claude
+Code asks before the skill reads its own reference files. Allow it, or skip the prompt by
+adding this rule to `~/.claude/settings.json` (tested with Claude Code 2.1.335):
+
+```json
+{ "permissions": { "allow": ["Read(~/.claude/plugins/cache/ai-project-architecture/**)"] } }
+```
+
+Copying the folder into the project's `.claude/skills/` needs no prompt.
+
 Sources: [Claude Code plugin marketplaces](https://code.claude.com/docs/en/plugin-marketplaces);
-Copilot CLI paths from `copilot skill --help` (v1.0.119).
+Copilot CLI paths from `copilot skill --help` (v1.0.119);
+[Claude Code permissions](https://code.claude.com/docs/en/permissions).
 
 ## Contributing
 

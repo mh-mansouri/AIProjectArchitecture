@@ -33,5 +33,12 @@ Offer both. Keep `skills/ai-project-architect/` as the single source, and add on
 
 - Plugin skill name is `ai-project-architecture:ai-project-architect`; fine, since the model
   picks it by description.
-- In headless runs with `--plugin-dir`, reading the skill's reference files outside the
-  project asked for permission. Check the interactive install after release (T-019).
+- T-019 (2026-12-03, Claude Code 2.1.335): installed from GitHub with
+  `claude plugin marketplace add` + `claude plugin install` (project scope, temp folder).
+  The skill loaded, but reading `references/*.md` under `~/.claude/plugins/cache/...` needed
+  permission (denied headless; a prompt in an interactive session). The answer was still
+  right without them. With `Read(~/.claude/plugins/cache/ai-project-architecture/**)` in
+  `permissions.allow` the read worked with no prompt. The docs give no prompt-free way:
+  `allowed-tools` lasts one turn and shows only Bash rules
+  ([skills](https://code.claude.com/docs/en/skills)). Fix: a README note with that rule.
+  Test install removed afterwards.

@@ -39,7 +39,7 @@ Skip any question the request already answers, fully or in part:
 3. Is there a repo? Public or private? License?
 4. Which AI tools will build it (Claude Code, Codex, Cursor, Copilot, other)?
 5. Does the product itself call an LLM at runtime, or is AI only used to build it?
-6. Budget: rough monthly token or money limit, and how much time per week.
+6. Budget: which Claude plan (Pro, Max) or monthly API budget, and how much time per week.
 7. Risk: does anything touch money, personal data, production systems or outside messages?
 
 **After the owner answers, do not ask more questions.** Use a sensible default for anything
@@ -83,6 +83,7 @@ One reply, in this order. Leave out a row only if it does not apply.
 | Design | One page + Mermaid (Step 4) |
 | Risks | Money, personal data, production, outside messages: a rule or human check for each |
 | LLM at runtime | Eval set (what it checks, how many cases), model, token budget: tokens per request × requests per month = monthly cost, within the owner's limit |
+| Token rules | Session size limit for the owner's plan or budget, from the table in [references/token-rules.md](references/token-rules.md) |
 | Instruction files | `AGENTS.md` is the main file. With Claude Code, `CLAUDE.md` holds one line: `@AGENTS.md` |
 | First tasks | 3–5 small tasks, each with a "done" check |
 | Files | The list from Step 5, then stop and wait for the owner's OK |

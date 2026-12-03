@@ -93,5 +93,6 @@ flowchart TD
 | ~~Thu 3 Dec 14:13~~ | ✅ T-006 done early: 12/12 pass |
 | ~~Fri–Sat~~ | ✅ T-007, T-008, T-013, T-009, T-014 done early (2026-12-03) |
 | ~~After owner's OK~~ | ✅ T-010: public + v0.1.0 released (2026-12-03) |
-| M5 | T-018 token-rules budget table, T-019 interactive plugin install check |
+| ~~M5~~ | ✅ T-018 budget → session-limit table, T-019 plugin install check + README rule (2026-12-03) |
+| 2026-12-16 | Owner: awesome-claude-code web form; check PR #904, issues #2533, #1201 (T-020) |
 - ✅ Decided: both, see [0002](decisions/0002-install-paths.md).
