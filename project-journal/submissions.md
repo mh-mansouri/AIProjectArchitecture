@@ -1,0 +1,27 @@
+# List submissions — v0.1.0
+
+Owner's OK on 2026-12-03 named all four lists. Each list's own rules decided how to submit.
+
+| List | How it takes submissions | What we did | Status |
+|---|---|---|---|
+| [karanb192/awesome-claude-skills](https://github.com/karanb192/awesome-claude-skills) | PR, one row per skill | [PR #904](https://github.com/karanb192/awesome-claude-skills/pull/904): one row in "Development & Architecture" | ⏰ open |
+| [ComposioHQ/awesome-claude-skills](https://github.com/ComposioHQ/awesome-claude-skills) | Outside PRs blocked; issue with a compare link | [Issue #2533](https://github.com/ComposioHQ/awesome-claude-skills/issues/2533) + branch `add-ai-project-architect` on the owner's fork | ⏰ open (list has had no merges in 30 days) |
+| [alirezarezvani/claude-skills](https://github.com/alirezarezvani/claude-skills) | Skills live in the repo in its own format; "open an issue if unsure" about overlap | [Issue #1201](https://github.com/alirezarezvani/claude-skills/issues/1201): skill request, offers a port to `dev` | ⏰ waiting for the maintainer's answer |
+| [hesreallyhim/awesome-claude-code](https://github.com/hesreallyhim/awesome-claude-code) | **Web issue form only, by a human**; repo ≥ 14 days old with ongoing commits, or ≥ 100 stars; no `gh` CLI | Nothing yet: eligible from **2026-12-16**. Owner submits the form below | ⏰ owner, from 2026-12-16 |
+
+## Form text for awesome-claude-code (owner pastes it from 2026-12-16)
+
+Form: https://github.com/hesreallyhim/awesome-claude-code/issues/new?template=recommend-resource.yml
+
+| Field | Value |
+|---|---|
+| Display Name | ai-project-architect |
+| Category | Skills |
+| Link | https://github.com/mh-mansouri/AIProjectArchitecture |
+| Author Name | mh-mansouri |
+| Author Link | https://github.com/mh-mansouri |
+| Description | A skill that plans projects built with AI coding agents. It splits a project into parts and picks the simplest option for each (code, tool, workflow, skill, single agent, subagent or multi-agent) with a reason, writes a one-page design, and scaffolds AGENTS.md, CLAUDE.md, rules and a task list after the user approves the file list. Includes headless eval cases and installs as a Claude Code plugin. |
+| Checklist | Tick each box only if it is true for you; leave the last one unticked, as the form says |
+
+Before submitting: check there are still commits after the first day (there are), and that the
+list has no similar entry.
