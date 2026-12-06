@@ -25,3 +25,20 @@ Form: https://github.com/hesreallyhim/awesome-claude-code/issues/new?template=re
 
 Before submitting: check there are still commits after the first day (there are), and that the
 list has no similar entry.
+
+## Claude plugin directory (T-024, owner's OK 2026-12-06)
+
+Portal: https://claude.ai/directory/manage → **Submit new** → **Plugin bundle**. One submission per plugin (3 in all; the limit is 10 a day). Needs a paid plan and GitHub connected on claude.ai. All three pass `claude plugin validate` (2026-12-06). The icon in each plugin's `.claude-plugin/icon.png` becomes the listing icon **the first time only**: it can't be changed later.
+
+| Step | AI Project Architect | Prompt Zipper | Data Broker Removal |
+|---|---|---|---|
+| Source: repository | `https://github.com/mh-mansouri/AIProjectArchitecture` | `https://github.com/mh-mansouri/prompt-zipper` | `https://github.com/mh-mansouri/data-broker-removal-skill` |
+| Source: plugin path | leave empty (repo root) | leave empty (repo root) | `plugins/data-broker-removal` |
+| Listing details | Taken from `plugin.json`; fix anything the portal shows wrong | Same | Same |
+| Reads or stores personal data? | No | No. It reads the files you ask it to shorten, on your computer only | **Yes**: the name, city and other details you give it, to search for your own listings. The report is saved only on your computer, in a folder git ignores |
+| Sends data to services it doesn't declare? | No. No network use | No. Runs offline | No. It visits only data broker and people-search sites, and sends a removal request only with your yes for that site (README: "What it will not do") |
+| How long data is kept | Nothing kept | Nothing kept; the backup of a changed file stays on your computer until you delete it | Nothing kept by the plugin; the report stays on your computer until you delete it |
+| Meant for people under 18? | No | No | No |
+| Compliance | Contact email of your choice, then read and tick the 4 acknowledgements yourself | Same | Same |
+
+Prompt Zipper's `scripts/pz.mjs` is one bundled file (2.4 MB, not minified; the readable source is in `src/`). Files over 256 KiB are held for a person to review, so expect that review step, not a failure.
