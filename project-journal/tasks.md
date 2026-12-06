@@ -29,6 +29,9 @@ Once the repo is public, each open row gets a GitHub issue link in "link".
 | T-021 | Rule s7: Remote Control + Chrome on in every session; start hook warns if off | M4 | S | AI | done | 2026-12-03 | Chrome already on by default; Remote Control needs the owner's /config toggle | rules/rules.md |
 | T-022 | README image: a real run of the skill (owner's OK 2026-12-06, suggestion 8) | M5 | S | AI | done | 2026-12-06 | Image at the top of README, from the dogfood transcript | docs/images/skill-run.png |
 | T-023 | Token rules: optional pointer to the Prompt Zipper skill for shortening a long instruction file (owner's OK 2026-12-06, suggestion 9) | M5 | S | AI | done | 2026-12-06 | Section in token-rules.md, source row 20; O1 still passes; the CLAUDE.md-too-long prompt is case N5 (should not trigger, owner's decision) | references/token-rules.md |
+| T-024 | Official Claude plugin directory: plugin.json for this repo and Prompt Zipper, validate all 3 plugins, owner submits each at claude.ai/directory/manage (owner's OK 2026-12-06, suggestion 1) | M5 | S | AI → owner | doing | 2026-12-09 | 3 plugins pass `claude plugin validate`; owner submitted 3 | |
+| T-025 | `npx skills add` install line in the 3 READMEs, so skills.sh lists them (owner's OK 2026-12-06, suggestion 2) | M5 | S | AI | doing | 2026-12-06 | line in 3 READMEs, pushed | |
+| T-026 | Prompt Zipper on Microsoft Edge Add-ons: test in Edge, listing text + steps; owner registers and uploads (owner's OK 2026-12-06, suggestion 3) | M5 | S | AI → owner | doing | 2026-12-09 | Edge test passed; owner uploaded | |
 
 <details><summary>Archive</summary>
 

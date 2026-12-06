@@ -61,6 +61,7 @@ Why: [docs/research/2026-12-02-skills-vs-agents.md](docs/research/2026-12-02-ski
 | Claude Code, as a plugin (all projects) | `/plugin install ai-project-architecture --marketplace mh-mansouri/AIProjectArchitecture` (Claude Code 2.1.275+), or `/plugin marketplace add mh-mansouri/AIProjectArchitecture` then `/plugin install ai-project-architecture@ai-project-architecture` |
 | Claude Code, copy the folder | `skills/ai-project-architect/` → `.claude/skills/` (one project) or `~/.claude/skills/` (all projects) |
 | GitHub Copilot CLI | Copy the folder to `.github/skills/`, `.claude/skills/` or `~/.copilot/skills/`, or run `copilot skill add <folder>` |
+| Any agent, with the skills CLI | `npx skills add mh-mansouri/AIProjectArchitecture` (Node.js 22.20+; Claude Code, Codex, Cursor, Copilot and 70+ more) |
 | Other agents | Any agent that supports [Agent Skills](https://agentskills.io): copy the folder where it looks for skills |
 
 **Plugin install: one permission prompt.** The plugin lives outside your project, so Claude
@@ -74,6 +75,7 @@ adding this rule to `~/.claude/settings.json` (tested with Claude Code 2.1.335):
 Copying the folder into the project's `.claude/skills/` needs no prompt.
 
 Sources: [Claude Code plugin marketplaces](https://code.claude.com/docs/en/plugin-marketplaces);
+[skills CLI](https://github.com/vercel-labs/skills);
 Copilot CLI paths from `copilot skill --help` (v1.0.119);
 [Claude Code permissions](https://code.claude.com/docs/en/permissions).
 

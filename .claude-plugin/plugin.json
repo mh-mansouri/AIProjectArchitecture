@@ -1,0 +1,11 @@
+{
+  "name": "ai-project-architecture",
+  "displayName": "AI Project Architect",
+  "version": "0.1.0",
+  "description": "Plan a project you will build with AI coding agents: split it into parts, pick the simplest option per part (code, tool, workflow, skill, agent) with a reason, write a one-page design and scaffold AGENTS.md, CLAUDE.md, rules, tasks and a project journal.",
+  "author": { "name": "mh-mansouri", "url": "https://github.com/mh-mansouri" },
+  "homepage": "https://github.com/mh-mansouri/AIProjectArchitecture",
+  "repository": "https://github.com/mh-mansouri/AIProjectArchitecture",
+  "license": "MIT",
+  "keywords": ["agent-skills", "software-architecture", "ai-agents", "agents-md", "token-optimization"]
+}
