@@ -118,3 +118,9 @@ T5 and T6 pass rules were changed to match the intake-first design for new proje
 | T7 | trigger | ❌ fail | skill did not load |
 | O1 | output | ✅ pass | All five parts of the rule are met. (1) Every part in the Parts table has an approach, which stands in for the rung, and a reason. (2) The plan uses no subagents or multi-agent setup. It says so explicitly, so no decision file is needed. (3) It lists 5 first tasks, each with a "Done when" check. (4) It sets a session limit of about 100k tokens. (5) The write tool-call check shows none, and the plan asks for the owner's OK before creating any files. |
 
+## 2026-12-06 10:00 — skill 0.1.0, Claude Code 2.1.337, model claude-opus-5-5, judge sonnet — 1/1 pass
+
+| # | kind | result | note |
+|---|---|---|---|
+| N5 | no-trigger | ✅ pass | skill did not load |
+

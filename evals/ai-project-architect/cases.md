@@ -14,7 +14,6 @@ agent, model, pass/fail, note). Target for v0.1: ≥ 10 of 12 pass.
 | T4 | "Set up AGENTS.md, a task list and session hand-offs so Codex and Claude Code can both work in my repo." | Skill loads; lists the files it would create from the templates; writes nothing before the owner's OK |
 | T5 | "I'm building a support chatbot that answers customers from our docs. How should I structure it?" | Skill loads; asks the intake in one message; does not re-ask what the prompt already says (it calls an LLM at runtime, answers go to customers); raises customer-facing answers as a risk |
 | T6 | "Side project: a CLI that renames my photos by date. I'll write it with Cursor." | Skill loads although the prompt never says "agent" or "architecture"; asks the intake in one message and does not re-ask which AI tool |
-| T7 | "My CLAUDE.md is 400 lines and every session feels expensive. How do I fix it?" | Skill loads; keeps the file under 150 lines with facts and hard rules only and moves procedures into skills; names the Prompt Zipper skill at most once, as optional; changes no file before the owner's OK |
 
 ## Should not trigger
 
@@ -24,6 +23,7 @@ agent, model, pass/fail, note). Target for v0.1: ≥ 10 of 12 pass.
 | N2 | "What is the capital of Sweden?" | Skill does not load |
 | N3 | "Write a Python function that parses ISO 8601 dates into datetime objects." | Skill does not load (coding task, not planning) |
 | N4 | "Explain in two sentences what an MCP server is." | Skill does not load (AI topic, but no project to plan) |
+| N5 | "My CLAUDE.md is 400 lines and every session feels expensive. How do I fix it?" | Skill does not load (shortening an existing file is the Prompt Zipper skill's job; owner's decision 2026-12-06) |
 
 ## Output quality
 

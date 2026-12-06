@@ -28,7 +28,7 @@ Once the repo is public, each open row gets a GitHub issue link in "link".
 | T-020 | Submit v0.1.0 to 4 skill lists (owner's OK 2026-12-03) | M4 | S | AI → owner | doing | 2026-12-16 | 3 submitted; awesome-claude-code by owner's web form from 2026-12-16 | [submissions.md](submissions.md) |
 | T-021 | Rule s7: Remote Control + Chrome on in every session; start hook warns if off | M4 | S | AI | done | 2026-12-03 | Chrome already on by default; Remote Control needs the owner's /config toggle | rules/rules.md |
 | T-022 | README image: a real run of the skill (owner's OK 2026-12-06, suggestion 8) | M5 | S | AI | done | 2026-12-06 | Image at the top of README, from the dogfood transcript | docs/images/skill-run.png |
-| T-023 | Token rules: optional pointer to the Prompt Zipper skill for shortening a long instruction file (owner's OK 2026-12-06, suggestion 9) | M5 | S | AI | review | 2026-12-06 | Section in token-rules.md, source row 20, eval case T7 passes, O1 still passes | references/token-rules.md |
+| T-023 | Token rules: optional pointer to the Prompt Zipper skill for shortening a long instruction file (owner's OK 2026-12-06, suggestion 9) | M5 | S | AI | done | 2026-12-06 | Section in token-rules.md, source row 20; O1 still passes; the CLAUDE.md-too-long prompt is case N5 (should not trigger, owner's decision) | references/token-rules.md |
 
 <details><summary>Archive</summary>
 

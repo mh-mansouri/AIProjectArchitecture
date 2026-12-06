@@ -8,7 +8,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions: [Sem
 
 - Token rules: table from the owner's plan or budget to a session size limit, with sources (T-018, #1). Intake asks for the Claude plan; the plan reply states the session limit.
 - README: plugin installs ask once to read the skill's reference files; documented a tested allow rule to skip the prompt (T-019, #2).
-- Token rules: a short section on shortening an instruction file that is already too long, with the Prompt Zipper skill (same author) as an optional tool. New eval case T7 (T-023).
+- Token rules: a short section on shortening an instruction file that is already too long, with the Prompt Zipper skill (same author) as an optional tool. New eval case N5: a too-long CLAUDE.md should not load this skill (T-023).
 - README: an image of a real run at the top (T-022).
 
 ## [0.1.0] - 2026-12-03
