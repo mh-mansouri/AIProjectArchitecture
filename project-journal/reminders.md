@@ -12,5 +12,6 @@ When done: one-off → `✅`; repeating → move "due" to the next date.
 | 2026-12-16 | Owner: submit to awesome-claude-code by the web form (text in `project-journal/submissions.md`); check PR #904, issues #2533, #1201 | one-off | |
 | 2026-12-09 | Weekly review: tasks.md statuses, stale "doing" rows, next 3 tasks | weekly (Wed) | |
 | 2026-12-09 | Prompt Zipper: is a store upload due (beta.3 approved, Persian list reviewed by the owner, next version released)? If yes, tell the owner it's time to paste the store description from Prompt Zipper's `docs/store/README.md`; then ✅ | weekly until done | ✅ 2026-12-05: beta.3 approved; owner uploaded beta.4 with the new store description, pending review |
+| 2026-12-09 | Prompt Zipper beta.5 (submitted 2026-12-06): ask the owner if Google approved it; if yes, PLAN.md "Live on the Chrome Web Store as 0.1.0-beta.5" + push; then ✅ | one-off | |
 | 2026-12-14 | Rules review: merge look-alikes, shorten, drop lifted rules | every 2nd Monday | |
 | 2026-12-14 | Reference review: every row of docs/sources.md (still online, current, reputable?) → update "Checked", fix files that cite a changed source, close the GitHub issue | every 2 weeks (Mon) | |
