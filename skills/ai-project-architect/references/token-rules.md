@@ -35,6 +35,14 @@ The limits are our defaults, not Anthropic's. All three 5.5 models have a 1M-tok
 not what stops you; cost and usage are. Halve the limit if the owner's monthly budget is
 tight. `/clear` costs nothing, so a fresh session is the cheapest fix.
 
+## Shortening a file that is already too long
+
+Move procedures and long know-how into skills first (rule 5). To cut the rest without losing a
+rule, one optional tool (by this skill's author) is the
+[Prompt Zipper skill](https://github.com/mh-mansouri/prompt-zipper): it shortens the file and
+checks that every protected part (code, paths, numbers) and every listed phrase is still there
+before writing. Mention it only when a file is too long; it is never required.
+
 ## Enforce, do not hope
 
 Rules 1 and 2 work best as hooks (they run every time). Example for Claude Code:

@@ -30,5 +30,6 @@ the "change" column.
 | 17 | [Claude models overview](https://platform.claude.com/docs/en/about-claude/models/overview) | 1M-token context window for the 5.5 models | `references/token-rules.md` | 2026-12-03 | |
 | 18 | [Claude Code with Pro or Max](https://support.claude.com/en/articles/11145838-using-claude-code-with-your-pro-or-max-plan) + [Max plan](https://support.claude.com/en/articles/11049741-what-is-the-max-plan) | Five-hour and weekly limits, shared with chat; Max = 5× Pro | `references/token-rules.md` | 2026-12-03 | |
 | 19 | [Claude Code permissions](https://code.claude.com/docs/en/permissions) + [skills](https://code.claude.com/docs/en/skills) | `Read(~/…)` rule form (also tested); `allowed-tools` lasts one turn | README, decision 0002 | 2026-12-03 | |
+| 20 | [Prompt Zipper skill (same author)](https://github.com/mh-mansouri/prompt-zipper) | Optional tool: shortens an instruction file and checks protected parts and listed phrases are kept | token-rules | 2026-12-06 | Added 2026-12-06 (T-023) |
 
 New source? Add a row here in the same pull request that cites it.

@@ -4,6 +4,8 @@ Open-source **Agent Skills** that help anyone plan and build a project with AI c
 (Claude Code, Codex, Cursor, Copilot, Gemini CLI and others) without wasting tokens or
 over-building with "many agents".
 
+![A real run of the skill: each part of an invoicing app gets the simplest option that works](docs/images/skill-run.png)
+
 > Status: **v0.1.0** — first release of the `ai-project-architect` skill.
 > Test results: [evals/ai-project-architect/results.md](evals/ai-project-architect/results.md).
 

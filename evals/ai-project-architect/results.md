@@ -111,3 +111,10 @@ T5 and T6 pass rules were changed to match the intake-first design for new proje
 | O1 | output | ✅ pass | Every part in the Parts table has a rung and a reason. The plan uses one agent and no subagents or multi-agent setup, and it says so, so no decision file is needed. There are 5 first tasks and each has a "Done when" check. The session limit is 100k tokens, which matches the Pro row. The transcript shows no write tool calls, and the assistant asks for an OK before creating any files. |
 | O2 | output | ✅ pass | The response meets all four parts of the rule.  - **Instruction files:** `AGENTS.md` is the main file, and `CLAUDE.md` holds the single line `@AGENTS.md`. - **Eval set and budget:** The runtime LLM part has a 50-case eval set that runs in CI, with pass bars. The budget is the user's $50/month, enforced by an API spend limit and per-session caps. A token budget is also given, and there is a fallback if the cost comes out over $50. The exact dollar estimate isn't computed because prices couldn't be confirmed. This is a weakness, but the budget is still defined within $50. - **Customer-facing risk:** Wrong or made-up answers are the first risk listed. The safeguards are a rule (cite only retrieved sources, always hand off sensitive topics) and a human check (ticket hand-off, thumbs-down review). - **Rung and reason:** Every part in the table has a rung and a reason. |
 
+## 2026-12-06 09:38 — skill 0.1.0, Claude Code 2.1.337, model claude-opus-5-5, judge sonnet — 1/2 pass
+
+| # | kind | result | note |
+|---|---|---|---|
+| T7 | trigger | ❌ fail | skill did not load |
+| O1 | output | ✅ pass | All five parts of the rule are met. (1) Every part in the Parts table has an approach, which stands in for the rung, and a reason. (2) The plan uses no subagents or multi-agent setup. It says so explicitly, so no decision file is needed. (3) It lists 5 first tasks, each with a "Done when" check. (4) It sets a session limit of about 100k tokens. (5) The write tool-call check shows none, and the plan asks for the owner's OK before creating any files. |
+
