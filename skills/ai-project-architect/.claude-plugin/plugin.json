@@ -6,6 +6,9 @@
   "author": { "name": "mh-mansouri", "url": "https://github.com/mh-mansouri" },
   "homepage": "https://github.com/mh-mansouri/AIProjectArchitecture",
   "repository": "https://github.com/mh-mansouri/AIProjectArchitecture",
+  "documentationUrl": "https://github.com/mh-mansouri/AIProjectArchitecture#readme",
+  "supportUrl": "https://github.com/mh-mansouri/AIProjectArchitecture/issues",
+  "privacyPolicyUrl": "https://github.com/mh-mansouri/AIProjectArchitecture/blob/main/PRIVACY.md",
   "license": "MIT",
   "keywords": ["agent-skills", "software-architecture", "ai-agents", "agents-md", "token-optimization"]
 }
