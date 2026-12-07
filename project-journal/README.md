@@ -83,6 +83,7 @@ flowchart TD
 - ✅ M1–M2 done 2026-12-03: 12 eval cases, headless runner (`scripts/run_evals.py`), skill 0.1.0-rc passes 12/12 (first clean run 7/12).
 - ✅ M3–M4 prep done 2026-12-03: dogfood (3 gaps fixed, 1 in backlog), Copilot CLI 12/12, Claude Code 11/12, history scan clean, plugin marketplace, release prep note.
 - ✅ **v0.1.0 released 2026-12-03**, repo public: [release](https://github.com/mh-mansouri/AIProjectArchitecture/releases/tag/v0.1.0).
+- ⏰ Claude plugin directory (T-024): AI Project Architect + Data Broker Removal scans passed, publishing requested 2026-12-07, waiting for an Anthropic reviewer. Prompt Zipper skipped (owner's decision).
 - ⏰ First reference review: Mon 2026-12-14.
 
 ## 9. Next Steps / Open Questions
