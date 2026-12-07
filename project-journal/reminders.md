@@ -16,4 +16,4 @@ When done: one-off → `✅`; repeating → move "due" to the next date.
 | 2026-12-09 | Prompt Zipper beta.5 (submitted 2026-12-06): ask the owner if Google approved it; if yes, PLAN.md "Live on the Chrome Web Store as 0.1.0-beta.5" + push; then ✅ | one-off | ✅ 2026-12-07: owner confirmed; Prompt Zipper 5ee680d |
 | 2026-12-09 | Claude directory (T-024): AI Project Architect + Data Broker Removal waiting for an Anthropic reviewer since 2026-12-07; check claude.ai/directory/manage. When live, add the directory links to the READMEs | one-off | |
 | 2026-12-14 | Rules review: merge look-alikes, shorten, drop lifted rules | every 2nd Monday | |
-| 2026-12-14 | Reference review: every row of docs/sources.md (still online, current, reputable?) → update "Checked", fix files that cite a changed source, close the GitHub issue | every 2 weeks (Mon) | |
+| 2026-12-08 | (Moved from 2026-12-14 by the owner) Reference review: every row of docs/sources.md (still online, current, reputable?) → update "Checked", fix files that cite a changed source, close the GitHub issue | every 2 weeks (Mon) | |
