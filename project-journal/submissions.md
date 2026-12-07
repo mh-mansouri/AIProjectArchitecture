@@ -34,7 +34,7 @@ What the portal checks (seen 2026-12-07): an account that isn't a Verified organ
 
 | Step | AI Project Architect | Data Broker Removal | Prompt Zipper |
 |---|---|---|---|
-| Source | `https://github.com/mh-mansouri/AIProjectArchitecture/tree/main/skills/ai-project-architect` (the link fills in the path) | `https://github.com/mh-mansouri/data-broker-removal-skill/tree/main/plugins/data-broker-removal` | **Can't be submitted**: the skill needs `scripts/pz.mjs` (2.4 MB of code), and only Verified organizations may ship scripts |
+| Source | `https://github.com/mh-mansouri/AIProjectArchitecture/tree/main/skills/ai-project-architect` (the link fills in the path) | `https://github.com/mh-mansouri/data-broker-removal-skill/tree/main/plugins/data-broker-removal` | **Skipped (owner's decision 2026-12-07)**. The skill needs `scripts/pz.mjs` (2.4 MB of code), and only Verified organizations may ship scripts |
 | Content, Listing | Check the links: privacy policy, support and documentation come from `plugin.json` | Same | |
 | Reads or stores personal data? | No | Reads and stores (the report stays on the user's computer) | |
 | Sends data to another service? | No | Yes — listed in README ("Where your data goes") | |
