@@ -36,7 +36,7 @@ flowchart TD
 |---|---|
 | Start with the simplest solution; maybe no agent at all. Workflows for well-defined tasks, agents when flexibility is needed | [Anthropic, Building effective agents (Dec 2024)](https://www.anthropic.com/engineering/building-effective-agents) |
 | Agents use ~4× and multi-agent systems ~15× the tokens of chat; most coding tasks have fewer truly parallel parts; shared-context work is a poor fit | [Anthropic, multi-agent research system (Jun 2025)](https://www.anthropic.com/engineering/multi-agent-research-system) |
-| Share full context; parallel agents make conflicting hidden decisions | [Cognition, Don't build multi-agents (Jun 2025)](https://cognition.ai/blog/dont-build-multi-agents) |
+| Share full context; parallel agents make conflicting hidden decisions | [Cognition, Don't build multi-agents (Jun 2025)](https://cognition.com/blog/dont-build-multi-agents) |
 | What works now: extra agents add intelligence while writes stay single-threaded (clean-context review, "smart friend") | [Cognition, Multi-agents: what's actually working (Apr 2026)](https://cognition.com/blog/multi-agents-working) |
 | Skills load in stages: ~100 tokens of name + description at start, body (< 5k tokens) only when used, files only when needed | [Agent Skills specification](https://agentskills.io/specification) |
 | Subagents run in their own context and return a summary; use them when a side task would flood the main conversation | [Claude Code docs: subagents](https://code.claude.com/docs/en/sub-agents) |

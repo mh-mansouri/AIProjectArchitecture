@@ -28,7 +28,7 @@
 | # | Claim | Verdict | Evidence |
 |---|---|---|---|
 | 1 | Many agents cost far more tokens | ✅ Supported | Agents ~4×, multi-agent ~15× the tokens of chat ([Anthropic, Jun 2025](https://www.anthropic.com/engineering/multi-agent-research-system)) |
-| 2 | Separate contexts lose information; coordination is hard | ✅ Supported | "Share context" and "actions carry implicit decisions" ([Cognition, Jun 2025](https://cognition.ai/blog/dont-build-multi-agents)); shared-context and coding tasks are a poor fit for multi-agent ([Anthropic](https://www.anthropic.com/engineering/multi-agent-research-system)) |
+| 2 | Separate contexts lose information; coordination is hard | ✅ Supported | "Share context" and "actions carry implicit decisions" ([Cognition, Jun 2025](https://cognition.com/blog/dont-build-multi-agents)); shared-context and coding tasks are a poor fit for multi-agent ([Anthropic](https://www.anthropic.com/engineering/multi-agent-research-system)) |
 | 3 | Agents overlap and repeat work | ✅ Supported | Same Cognition principle: parallel agents make conflicting choices |
 | 4 | Subagents fill the main context window | ⚠️ Partly | A subagent runs in its own context and returns a summary, which *protects* the main context ([Claude Code docs](https://code.claude.com/docs/en/sub-agents)). The real issues are total token spend and many returned reports adding up |
 | 5 | One agent + many skills is better | ✅ Mostly | Skills load in stages: ~100 tokens at start, body only when used ([Agent Skills spec](https://agentskills.io/specification)). Best for know-how; not a replacement for code, tools or tests |
