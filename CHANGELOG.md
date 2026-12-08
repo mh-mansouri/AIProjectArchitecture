@@ -6,6 +6,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions: [Sem
 
 ### Changed
 
+- Code of Conduct now follows Contributor Covenant 3.0 (was 2.1).
 - Sources reviewed 2026-12-08: all 20 still online and current; the Cognition post moved to cognition.com, links updated.
 - Token rules: table from the owner's plan or budget to a session size limit, with sources (T-018, #1). Intake asks for the Claude plan; the plan reply states the session limit.
 - README: plugin installs ask once to read the skill's reference files; documented a tested allow rule to skip the prompt (T-019, #2).

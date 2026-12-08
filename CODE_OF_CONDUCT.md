@@ -1,6 +1,6 @@
 # Code of Conduct
 
-This project follows the [Contributor Covenant, version 2.1](https://www.contributor-covenant.org/version/2/1/code_of_conduct/).
+This project follows the [Contributor Covenant, version 3.0](https://www.contributor-covenant.org/version/3/0/code_of_conduct/).
 
 In short: be kind, assume good faith, critique ideas not people, and no harassment of any kind.
 
